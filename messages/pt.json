@@ -1,0 +1,109 @@
+{
+  "Navbar": {
+    "about": "Sobre mim",
+    "stack": "Tecnologias",
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "contact": "Contacto",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "Hero": {
+    "available": "Disponível para oportunidades",
+    "greeting": "Olá, o meu nome é",
+    "role": "Junior Full Stack Developer",
+    "description": "Sou um developer apaixonado por tecnologia e desenvolvimento web. Recentemente concluí o CTeSP em Desenvolvimento para Web e Dispositivos Móveis e procuro a minha primeira oportunidade profissional para continuar a aprender e desenvolver soluções.",
+    "projects": "Ver projetos",
+    "contact": "Contactar",
+    "explore": "Explorar portefólio"
+  },
+  "TechStack": {
+    "subtitle": "Competências",
+    "title": "Tech Stack",
+    "description": "Tecnologias, ferramentas e metodologias com que trabalhei durante a minha formação, estágios e projetos pessoais.",
+    "groups": {
+      "languages": "Linguagens de Programação",
+      "frontend": "Frontend & Mobile",
+      "backend": "Backend & APIs",
+      "databases": "Bases de Dados",
+      "cloud": "Cloud & Integrações",
+      "tools": "Ferramentas & Metodologias"
+    }
+  },
+  "Projects": {
+    "subtitle": "Portfólio",
+    "title": "Projetos",
+    "features": "Funcionalidades",
+    "technologies": "Tecnologias",
+    "github": "Ver código no GitHub",
+    "gallery": {
+      "title": "Galeria de {project}",
+      "position": "{current} de {total} · {image}",
+      "previous": "Imagem anterior",
+      "next": "Imagem seguinte",
+      "select": "Mostrar imagem: {image}",
+      "expand": "Ampliar imagem: {image}",
+      "close": "Fechar imagem ampliada"
+    },
+    "taskflow": {
+      "category": "Projeto pessoal — Aplicação full stack",
+      "description": "Aplicação web full stack desenvolvida para facilitar a organização de projetos, a colaboração entre equipas e o acompanhamento de tarefas através de um quadro Kanban.",
+      "features": [
+        "Registo e autenticação de utilizadores com JWT e cookies HTTP-only.",
+        "Criação, edição e eliminação de projetos e tarefas.",
+        "Quadro Kanban com diferentes estados.",
+        "Gestão de prioridades e prazos.",
+        "Pesquisa e filtragem de tarefas.",
+        "Gestão de membros e convites para projetos.",
+        "Atribuição de tarefas a utilizadores.",
+        "Comentários e histórico de alterações.",
+        "Dashboard com progresso dos projetos e atividade dos utilizadores.",
+        "Personalização do perfil, tema e idioma."
+      ],
+      "images": {
+        "dashboard": "Dashboard",
+        "kanban": "Quadro Kanban",
+        "projects": "Lista de projetos",
+        "task-details": "Detalhes da tarefa",
+        "create-task": "Criação de tarefas",
+        "login": "Início de sessão"
+      }
+    }
+  },
+  "Contact": {
+    "title": "Contacto",
+    "linkedin": "Contactar no LinkedIn"
+  },
+  "Experience": {
+    "subtitle": "Percurso",
+    "title": "Experiência",
+    "description": "Experiência adquirida durante os meus estágios curriculares.",
+    "internship": "Estágio curricular",
+    "fashable": {
+      "role": "Full Stack Developer — Estágio",
+      "description": "Desenvolvimento de funcionalidades de geração e edição de imagens com Inteligência Artificial, incluindo edição com máscaras, e funcionalidades de guarda-roupa digital.",
+      "highlights": {
+        "0": "Desenvolvimento de funcionalidades de geração e edição de imagens com IA.",
+        "1": "Implementação de funcionalidades para um guarda-roupa digital e preparação de artigos para venda.",
+        "2": "Integração de APIs e serviços externos."
+      }
+    },
+    "otimaIdeia": {
+      "role": "WordPress & IA — Estágio",
+      "description": "Desenvolvimento de websites em WordPress, incluindo trabalhos no site do Penafiel Racing Fest, e programação de uma câmara com IA para reconhecimento de texto.",
+      "highlights": {
+        "0": "Desenvolvimento de websites em WordPress, incluindo o Penafiel Racing Fest.",
+        "1": "Programação de uma câmara com IA para captar texto.",
+        "2": "Apresentação do texto reconhecido na consola."
+      }
+    },
+    "novibelo": {
+      "role": "Programação CNC — Estágio",
+      "description": "Programação de uma máquina CNC e utilização do SolidWorks em contexto industrial.",
+      "highlights": {
+        "0": "Programação de uma máquina CNC.",
+        "1": "Trabalho com o software SolidWorks."
+      }
+    }
+  }
+}

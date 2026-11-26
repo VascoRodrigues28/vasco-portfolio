@@ -1,0 +1,109 @@
+{
+  "Navbar": {
+    "about": "About me",
+    "stack": "Technologies",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Hero": {
+    "available": "Open to opportunities",
+    "greeting": "Hi, my name is",
+    "role": "Junior Full Stack Developer",
+    "description": "I'm a developer passionate about technology and web development. I recently completed a Higher Professional Technical Course in Web and Mobile Development and I'm looking for my first professional opportunity to keep learning and building solutions.",
+    "projects": "View projects",
+    "contact": "Contact me",
+    "explore": "Explore portfolio"
+  },
+  "TechStack": {
+    "subtitle": "Skills",
+    "title": "Tech Stack",
+    "description": "Technologies, tools and methodologies I've worked with during my education, internships and personal projects.",
+    "groups": {
+      "languages": "Programming Languages",
+      "frontend": "Frontend & Mobile",
+      "backend": "Backend & APIs",
+      "databases": "Databases",
+      "cloud": "Cloud & Integrations",
+      "tools": "Tools & Methodologies"
+    }
+  },
+  "Projects": {
+    "subtitle": "Portfolio",
+    "title": "Projects",
+    "features": "Features",
+    "technologies": "Technologies",
+    "github": "View code on GitHub",
+    "gallery": {
+      "title": "{project} gallery",
+      "position": "{current} of {total} · {image}",
+      "previous": "Previous image",
+      "next": "Next image",
+      "select": "Show image: {image}",
+      "expand": "Enlarge image: {image}",
+      "close": "Close enlarged image"
+    },
+    "taskflow": {
+      "category": "Personal project — Full Stack Application",
+      "description": "A full stack web application built to help teams organize projects, collaborate and track tasks using a Kanban board.",
+      "features": [
+        "User registration and authentication with JWT and HTTP-only cookies.",
+        "Create, edit and delete projects and tasks.",
+        "Kanban board with multiple statuses.",
+        "Priority and deadline management.",
+        "Task search and filtering.",
+        "Project member and invitation management.",
+        "Task assignment to users.",
+        "Comments and change history.",
+        "Dashboard showing project progress and user activity.",
+        "Profile, theme and language customization."
+      ],
+      "images": {
+        "dashboard": "Dashboard",
+        "kanban": "Kanban board",
+        "projects": "Project list",
+        "task-details": "Task details",
+        "create-task": "Create task",
+        "login": "Sign in"
+      }
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "linkedin": "Get in touch on LinkedIn"
+  },
+  "Experience": {
+    "subtitle": "Background",
+    "title": "Experience",
+    "description": "Experience gained during my internships.",
+    "internship": "Internship",
+    "fashable": {
+      "role": "Full Stack Developer Intern",
+      "description": "Developed AI-powered image generation and editing features, including mask-based editing, and digital wardrobe functionality.",
+      "highlights": {
+        "0": "Developed AI-powered image generation and editing features.",
+        "1": "Implemented digital wardrobe features and prepared items for sale.",
+        "2": "Integrated external APIs and services."
+      }
+    },
+    "otimaIdeia": {
+      "role": "WordPress & AI Developer Intern",
+      "description": "Developed WordPress websites, including work on the Penafiel Racing Fest website, and programmed an AI-powered camera system for text recognition.",
+      "highlights": {
+        "0": "Developed WordPress websites, including Penafiel Racing Fest.",
+        "1": "Programmed an AI-powered camera to capture text.",
+        "2": "Displayed recognized text in the console."
+      }
+    },
+    "novibelo": {
+      "role": "CNC Programming Intern",
+      "description": "Programmed a CNC machine and worked with SolidWorks in an industrial environment.",
+      "highlights": {
+        "0": "Programmed a CNC machine.",
+        "1": "Worked with SolidWorks software."
+      }
+    }
+  }
+}
