@@ -1,91 +1,144 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Check, Database, Lightbulb, PanelsTopLeft, Server } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FaGithub } from "react-icons/fa";
+import { accent } from "@/lib/rich";
+import { TechTag } from "@/lib/tech";
+import ProjectCarousel from "./ProjectCarousel";
 import ProjectGallery from "./ProjectGallery";
+import SectionHeading from "./SectionHeading";
 
 const projects = [
   {
     id: "taskflow",
     name: "TaskFlow",
     github: "https://github.com/VascoRodrigues28/TaskFlow",
+    stack: "Next.js · FastAPI · PostgreSQL",
     screenshots: ["dashboard", "kanban", "projects", "task-details", "create-task", "login"],
+    architecture: [
+      { key: "frontend", technology: "Next.js · TypeScript", icon: PanelsTopLeft },
+      { key: "api", technology: "FastAPI · Pydantic", icon: Server },
+      { key: "data", technology: "PostgreSQL · SQLAlchemy", icon: Database },
+    ],
     technologies: [
       "Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "FastAPI",
-      "PostgreSQL", "SQLAlchemy", "Alembic", "Pydantic", "pg8000", "REST API", "JWT",
+      "PostgreSQL", "SQLAlchemy", "Alembic", "Pydantic", "pg8000", "REST APIs", "JWT",
     ],
   },
 ];
 
 export default function Projects() {
   const t = useTranslations("Projects");
+  const common = useTranslations("Common");
 
   return (
-    <section id="projects" aria-labelledby="projects-title" tabIndex={-1} className="px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-14">
-          <span className="text-sm font-medium text-emerald-400">03. {t("subtitle")}</span>
-          <h2 id="projects-title" className="mt-3 text-3xl font-bold sm:text-4xl">
-            {t("title")}<span className="text-emerald-400">.</span>
-          </h2>
-        </div>
+    <section id="projects" aria-labelledby="projects-title" className="page-section">
+      <div className="site-shell">
+        <SectionHeading
+          id="projects-title"
+          index="03"
+          kicker={t("subtitle")}
+          title={t.rich("title", { accent })}
+          description={t("sectionDescription")}
+        />
 
-        <div className="space-y-6">
-          {projects.map((project) => {
-            const images = project.screenshots.flatMap((name) => {
-              const file = join("projects", project.id, `${name}.png`);
-              if (!existsSync(join(process.cwd(), "public", file))) return [];
+        <div data-reveal>
+          <ProjectCarousel names={projects.map((project) => project.name)}>
+            {projects.map((project) => {
+              const images = project.screenshots.flatMap((name) => {
+                const file = join("projects", project.id, `${name}.png`);
+                if (!existsSync(join(process.cwd(), "public", file))) return [];
 
-              return [{
-                src: `/projects/${project.id}/${name}.png`,
-                label: t(`${project.id}.images.${name}`),
-              }];
-            });
+                return [{ src: `/projects/${project.id}/${name}.png`, label: t(`${project.id}.images.${name}`) }];
+              });
+              const features = t.raw(`${project.id}.features`) as string[];
 
-            return (
-              <article
-                key={project.id}
-                aria-labelledby={`${project.id}-title`}
-                className="overflow-hidden rounded-xl border border-white/10 bg-zinc-900/50 transition-colors hover:border-emerald-500/40"
-              >
-                <div className="p-6 sm:p-8">
-                  <p className="text-sm font-medium text-emerald-400">{t(`${project.id}.category`)}</p>
-                  <h3 id={`${project.id}-title`} className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                    {project.name}
-                  </h3>
-                  <p className="mt-4 max-w-2xl leading-7 text-zinc-300">{t(`${project.id}.description`)}</p>
-                </div>
+              return (
+                <article key={project.id} aria-labelledby={`${project.id}-title`} className="case-study card glow-border">
+                  <div className="case-main">
+                    <div className="case-intro">
+                      <p className="mono-label case-category">{t(`${project.id}.category`)}</p>
+                      <h3 id={`${project.id}-title`} className="case-title">{project.name}</h3>
+                      <p className="case-pitch">{t(`${project.id}.pitch`)}</p>
+                      <p className="case-description">{t(`${project.id}.description`)}</p>
+                      <dl className="case-meta">
+                        <div>
+                          <dt>{t("role")}</dt>
+                          <dd>{t(`${project.id}.role`)}</dd>
+                        </div>
+                        <div>
+                          <dt>Stack</dt>
+                          <dd>{project.stack}</dd>
+                        </div>
+                      </dl>
+                      <a href={project.github} className="button button-primary" target="_blank" rel="noopener" data-magnetic>
+                        <FaGithub aria-hidden="true" /> {t("github")}
+                        <span className="sr-only"> {common("newTab")}</span>
+                      </a>
+                    </div>
+                    {images.length > 0 && (
+                      <div className="case-gallery">
+                        <ProjectGallery project={project.name} images={images} />
+                      </div>
+                    )}
+                  </div>
 
-                {images.length > 0 && <ProjectGallery project={project.name} images={images} />}
+                  <div className="case-section case-architecture">
+                    <h4 className="case-heading">{t("architectureTitle", { project: project.name })}</h4>
+                    <ol className="flow">
+                      {project.architecture.map(({ key, technology, icon: Icon }, index) => (
+                        <li key={key} className="flow-step" data-spotlight data-reveal style={{ "--d": index } as CSSProperties}>
+                          {index > 0 && (
+                            <span className="flow-link" aria-hidden="true">
+                              <i />
+                            </span>
+                          )}
+                          <div className="flow-step-top">
+                            <span className="flow-icon"><Icon size={18} aria-hidden="true" /></span>
+                            <span className="mono flow-index" aria-hidden="true">0{index + 1}</span>
+                          </div>
+                          <h5>{t(`${project.id}.architecture.${key}.title`)}</h5>
+                          <p className="flow-tech">{technology}</p>
+                          <p>{t(`${project.id}.architecture.${key}.description`)}</p>
+                        </li>
+                      ))}
+                    </ol>
+                    <aside className="decision" aria-labelledby={`${project.id}-decision`} data-reveal>
+                      <span className="decision-icon"><Lightbulb size={18} aria-hidden="true" /></span>
+                      <div>
+                        <h5 id={`${project.id}-decision`}>{t(`${project.id}.decision.title`)}</h5>
+                        <p>{t(`${project.id}.decision.description`)}</p>
+                      </div>
+                    </aside>
+                  </div>
 
-                <div className="border-t border-white/10 p-6 sm:p-8">
-                  <h4 className="font-semibold">{t("features")}</h4>
-                  <ul className="mt-4 grid list-disc gap-x-10 gap-y-2 pl-5 text-sm leading-6 text-zinc-300 marker:text-emerald-400 md:grid-cols-2">
-                    {(t.raw(`${project.id}.features`) as string[]).map((feature) => <li key={feature}>{feature}</li>)}
-                  </ul>
-
-                  <h4 className="mt-8 font-semibold">{t("technologies")}</h4>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {project.technologies.map((technology) => (
-                      <li key={technology} className="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300">
-                        {technology}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={project.github}
-                    className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
-                  >
-                    <FaGithub aria-hidden="true" />
-                    {t("github")}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
+                  <div className="case-section case-split">
+                    <div>
+                      <h4 className="case-heading">{t("features")}</h4>
+                      <ul className="feature-list">
+                        {features.map((feature, index) => (
+                          <li key={feature} data-reveal style={{ "--d": index % 2 } as CSSProperties}>
+                            <span className="feature-check"><Check size={13} aria-hidden="true" /></span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="case-heading">{t("technologies")}</h4>
+                      <ul className="tag-list">
+                        {project.technologies.map((technology) => (
+                          <TechTag key={technology} name={technology} />
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </ProjectCarousel>
         </div>
       </div>
     </section>

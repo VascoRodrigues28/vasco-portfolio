@@ -1,5 +1,28 @@
 {
+  "Common": {
+    "skip": "Saltar para o conteúdo",
+    "newTab": "(abre num novo separador)"
+  },
+  "Metadata": {
+    "description": "Portefólio de Vasco Rodrigues, programador full stack júnior. Aplicações web com Next.js, TypeScript, FastAPI e PostgreSQL, da interface à base de dados.",
+    "jobTitle": "Programador Full Stack Júnior",
+    "ogTagline": "Aplicações web|da interface à base de dados.",
+    "keywords": [
+      "Vasco Rodrigues",
+      "programador full stack",
+      "programador júnior",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "portefólio"
+    ]
+  },
   "Navbar": {
+    "label": "Navegação principal",
+    "language": "Idioma",
+    "theme": "Tema escuro",
     "about": "Sobre mim",
     "stack": "Tecnologias",
     "experience": "Experiência",
@@ -10,32 +33,106 @@
   },
   "Hero": {
     "available": "Disponível para oportunidades",
-    "greeting": "Olá, o meu nome é",
-    "role": "Junior Full Stack Developer",
-    "description": "Sou um developer apaixonado por tecnologia e desenvolvimento web. Recentemente concluí o CTeSP em Desenvolvimento para Web e Dispositivos Móveis e procuro a minha primeira oportunidade profissional para continuar a aprender e desenvolver soluções.",
-    "projects": "Ver projetos",
+    "role": "Programador Full Stack Júnior",
+    "headline": "Desenvolvo aplicações web <accent>da interface à base de dados.</accent>",
+    "description": "Criei o TaskFlow, uma aplicação para gerir tarefas em equipa. No estágio na Fashable, trabalhei em funcionalidades de edição de imagem com IA e num guarda-roupa digital.",
+    "projects": "Explorar o TaskFlow",
     "contact": "Contactar",
-    "explore": "Explorar portefólio"
+    "featured": "Projeto em destaque",
+    "caseStudy": "Ver estudo de caso",
+    "marquee": "Algumas tecnologias com que trabalho",
+    "aboutKicker": "Sobre mim",
+    "aboutLead": "Comecei por programar máquinas CNC. Hoje desenvolvo <accent>aplicações web completas.</accent>",
+    "aboutText": "Pelo caminho criei websites em WordPress, programei uma câmara com IA para reconhecimento de texto, tirei o CTeSP em Desenvolvimento Web e Mobile e, no estágio na Fashable, trabalhei em funcionalidades de IA num produto real. O TaskFlow junta tudo isto: interface, API e base de dados, desenhadas e implementadas por mim.",
+    "journey": {
+      "industry": {
+        "title": "Indústria",
+        "detail": "CNC e SolidWorks na Novibelo"
+      },
+      "web": {
+        "title": "Web e IA",
+        "detail": "WordPress e visão por computador na Ótima Ideia"
+      },
+      "fullstack": {
+        "title": "Full stack",
+        "detail": "Next.js, FastAPI e Azure na Fashable"
+      }
+    },
+    "stats": {
+      "internships": "estágios em empresas",
+      "technologies": "tecnologias com que trabalhei",
+      "since": "ano do primeiro estágio"
+    },
+    "educationFact": "Formação",
+    "education": "CTeSP em Desenvolvimento Web e Mobile"
   },
   "TechStack": {
-    "subtitle": "Competências",
-    "title": "Tech Stack",
+    "subtitle": "Tecnologias",
+    "title": "Ferramentas do <accent>ofício</accent>",
     "description": "Tecnologias, ferramentas e metodologias com que trabalhei durante a minha formação, estágios e projetos pessoais.",
+    "filterLabel": "Filtrar tecnologias",
+    "usedIn": "Onde a usei",
+    "learned": "Formação e projetos pessoais.",
+    "hint": "Escolhe uma tecnologia para ver onde a usei. O ponto assinala as que usei em projetos e estágios.",
+    "filters": {
+      "all": "Todas",
+      "applied": "Em contexto real"
+    },
     "groups": {
-      "languages": "Linguagens de Programação",
-      "frontend": "Frontend & Mobile",
-      "backend": "Backend & APIs",
-      "databases": "Bases de Dados",
-      "cloud": "Cloud & Integrações",
-      "tools": "Ferramentas & Metodologias"
+      "languages": "Linguagens de programação",
+      "frontend": "Frontend e mobile",
+      "backend": "Backend e APIs",
+      "databases": "Bases de dados",
+      "cloud": "Cloud e integrações",
+      "tools": "Ferramentas e metodologias"
+    }
+  },
+  "Experience": {
+    "subtitle": "Experiência",
+    "title": "Onde <accent>trabalhei</accent>",
+    "description": "Três estágios curriculares, da indústria ao desenvolvimento web. O mais recente foi como programador full stack na Fashable, com IA generativa de imagem.",
+    "internship": "Estágio",
+    "tabsLabel": "Empresas onde estagiei",
+    "fashable": {
+      "dates": "fev. – jul. 2026",
+      "role": "Programador Full Stack",
+      "description": "Estágio curricular de seis meses, a trabalhar com Next.js, TypeScript, FastAPI e Azure.",
+      "highlights": {
+        "0": "Desenvolvi funcionalidades de geração e edição de imagens com IA, incluindo edição por máscara.",
+        "1": "Implementei funcionalidades do guarda-roupa digital, incluindo a preparação de artigos para venda.",
+        "2": "Integrei APIs e serviços externos."
+      }
+    },
+    "otimaIdeia": {
+      "dates": "abr. – jul. 2024",
+      "ai": "IA",
+      "role": "WordPress e IA",
+      "description": "Estágio curricular dividido entre desenvolvimento web em WordPress e um protótipo de visão por computador.",
+      "highlights": {
+        "0": "Desenvolvi websites em WordPress, incluindo o do Penafiel Racing Fest.",
+        "1": "Programei uma câmara com IA que reconhece texto e o apresenta na consola."
+      }
+    },
+    "novibelo": {
+      "dates": "mai. – jul. 2023",
+      "role": "Programação CNC",
+      "description": "Programei uma máquina CNC e trabalhei com SolidWorks em contexto industrial."
     }
   },
   "Projects": {
-    "subtitle": "Portfólio",
-    "title": "Projetos",
+    "subtitle": "Projetos",
+    "title": "O que <accent>construí</accent>",
+    "sectionDescription": "Para cada projeto: o problema que resolve, como está organizado e as decisões técnicas que tomei.",
+    "architectureTitle": "Arquitetura do {project}",
     "features": "Funcionalidades",
     "technologies": "Tecnologias",
     "github": "Ver código no GitHub",
+    "role": "Papel",
+    "carousel": {
+      "previous": "Projeto anterior",
+      "next": "Projeto seguinte",
+      "position": "{current} de {total} · {project}"
+    },
     "gallery": {
       "title": "Galeria de {project}",
       "position": "{current} de {total} · {image}",
@@ -47,9 +144,29 @@
     },
     "taskflow": {
       "category": "Projeto pessoal — Aplicação full stack",
-      "description": "Aplicação web full stack desenvolvida para facilitar a organização de projetos, a colaboração entre equipas e o acompanhamento de tarefas através de um quadro Kanban.",
+      "pitch": "Projetos, tarefas e equipas num só quadro.",
+      "description": "Desenvolvi uma aplicação full stack onde os membros de um projeto podem gerir tarefas, acompanhar prazos e consultar o progresso da equipa.",
+      "role": "Desenvolvimento full stack, individual",
+      "decision": {
+        "title": "Decisão técnica",
+        "description": "Separei o estado da tarefa da sua prioridade, em vez de tratar «urgente» como mais uma coluna do quadro. Assim, uma tarefa urgente continua assinalada em qualquer fase, de «Por fazer» a «Concluídas»."
+      },
+      "architecture": {
+        "frontend": {
+          "title": "Interface",
+          "description": "Quadro Kanban, filtros de tarefas e dashboard para acompanhar o progresso dos projetos."
+        },
+        "api": {
+          "title": "API e autenticação",
+          "description": "API REST para projetos, tarefas e convites, com autenticação JWT em cookies HTTP‑only."
+        },
+        "data": {
+          "title": "Dados",
+          "description": "Modelos para projetos, membros, tarefas e comentários, com migrações geridas por Alembic."
+        }
+      },
       "features": [
-        "Registo e autenticação de utilizadores com JWT e cookies HTTP-only.",
+        "Registo e autenticação de utilizadores com JWT e cookies HTTP‑only.",
         "Criação, edição e eliminação de projetos e tarefas.",
         "Quadro Kanban com diferentes estados.",
         "Gestão de prioridades e prazos.",
@@ -70,40 +187,39 @@
       }
     }
   },
-  "Contact": {
-    "title": "Contacto",
-    "linkedin": "Contactar no LinkedIn"
-  },
-  "Experience": {
-    "subtitle": "Percurso",
-    "title": "Experiência",
-    "description": "Experiência adquirida durante os meus estágios curriculares.",
-    "internship": "Estágio curricular",
+  "Places": {
+    "taskflow": {
+      "name": "TaskFlow",
+      "kind": "Projeto"
+    },
     "fashable": {
-      "role": "Full Stack Developer — Estágio",
-      "description": "Desenvolvimento de funcionalidades de geração e edição de imagens com Inteligência Artificial, incluindo edição com máscaras, e funcionalidades de guarda-roupa digital.",
-      "highlights": {
-        "0": "Desenvolvimento de funcionalidades de geração e edição de imagens com IA.",
-        "1": "Implementação de funcionalidades para um guarda-roupa digital e preparação de artigos para venda.",
-        "2": "Integração de APIs e serviços externos."
-      }
+      "name": "Fashable",
+      "kind": "Estágio"
     },
     "otimaIdeia": {
-      "role": "WordPress & IA — Estágio",
-      "description": "Desenvolvimento de websites em WordPress, incluindo trabalhos no site do Penafiel Racing Fest, e programação de uma câmara com IA para reconhecimento de texto.",
-      "highlights": {
-        "0": "Desenvolvimento de websites em WordPress, incluindo o Penafiel Racing Fest.",
-        "1": "Programação de uma câmara com IA para captar texto.",
-        "2": "Apresentação do texto reconhecido na consola."
-      }
+      "name": "Ótima Ideia",
+      "kind": "Estágio"
     },
     "novibelo": {
-      "role": "Programação CNC — Estágio",
-      "description": "Programação de uma máquina CNC e utilização do SolidWorks em contexto industrial.",
-      "highlights": {
-        "0": "Programação de uma máquina CNC.",
-        "1": "Trabalho com o software SolidWorks."
-      }
+      "name": "Novibelo",
+      "kind": "Estágio"
     }
+  },
+  "Contact": {
+    "kicker": "Contacto",
+    "title": "Vamos <accent>conversar?</accent>",
+    "description": "Estou disponível para oportunidades em desenvolvimento web. A forma mais rápida de falar comigo é pelo LinkedIn.",
+    "linkedin": "Contactar no LinkedIn",
+    "github": "Ver GitHub"
+  },
+  "Footer": {
+    "built": "Desenhado e desenvolvido por Vasco Rodrigues.",
+    "backToTop": "Voltar ao topo"
+  },
+  "NotFound": {
+    "title": "Esta página não existe.",
+    "description": "O endereço pode estar errado ou a página foi movida.",
+    "back": "Voltar ao início",
+    "metaTitle": "Página não encontrada"
   }
 }

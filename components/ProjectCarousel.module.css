@@ -1,0 +1,36 @@
+.slide[data-active="false"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewport {
+    container-type: inline-size;
+    overflow: clip;
+  }
+
+  .ring {
+    --card-width: 0.94;
+    --radius: calc(var(--card-width) * var(--radius-factor) * 1cqw);
+    display: grid;
+    width: calc(var(--card-width) * 100%);
+    margin-inline: auto;
+    transform-style: preserve-3d;
+    transform: perspective(165cqw) translateZ(calc(-1 * var(--radius))) rotateY(var(--rotation));
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slide,
+  .slide[data-active="false"] {
+    display: block;
+    grid-area: 1 / 1;
+    min-width: 0;
+    backface-visibility: hidden;
+    transform: rotateY(var(--angle)) translateZ(var(--radius));
+  }
+
+  @media (min-width: 56.25rem) {
+    .ring {
+      --card-width: 0.86;
+    }
+  }
+}

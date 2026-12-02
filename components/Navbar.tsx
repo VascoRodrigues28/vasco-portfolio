@@ -1,93 +1,143 @@
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { motion, MotionConfig } from "motion/react";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
+
+const sections = ["about", "stack", "experience", "projects", "contact"] as const;
+type Section = (typeof sections)[number];
+
+function subscribeToScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState<Section>("about");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 12, () => false);
 
-  const navLinks = [
-    { label: t("about"), href: "#about" },
-    { label: t("stack"), href: "#stack" },
-    { label: t("experience"), href: "#experience" },
-    { label: t("projects"), href: "#projects" },
-    { label: t("contact"), href: "#contact" },
-  ];
+  // Highlight the section that crosses the middle of the viewport.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id as Section);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+
+    for (const id of sections) {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    // Closing hides the panel, so move focus back to the toggle if it was inside.
+    function close() {
+      const focusInside = document.getElementById("mobile-navigation")?.contains(document.activeElement) ?? false;
+      setMenuOpen(false);
+      if (focusInside) menuButton.current?.focus();
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") close();
+    }
+
+    function onResize() {
+      if (window.matchMedia("(min-width: 64rem)").matches) close();
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
+
+  const links = sections.map((id) => ({ id, href: `#${id}`, label: t(id) }));
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#09090b]/90 backdrop-blur-xl">
-      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-12">
-
-        {/* Logo */}
-        <a
-          href="#about"
-          className="text-xl font-bold tracking-tight text-white"
-        >
-          Vasco<span className="text-emerald-400">.</span>
-        </a>
-
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-zinc-400 transition-colors hover:text-emerald-400"
-            >
-              {link.label}
+    <MotionConfig reducedMotion="user">
+      <header className="site-header" data-scrolled={scrolled || menuOpen}>
+        <div className="scroll-progress" aria-hidden="true" />
+        <nav className="site-shell" aria-label={t("label")}>
+          <div className="nav-bar">
+            <a href="#about" className="brand-link" onClick={() => setMenuOpen(false)}>
+              <span className="brand-mark" aria-hidden="true">VR</span>
+              <span className="brand-name">Vasco Rodrigues</span>
             </a>
-          ))}
-        </div>
 
-        {/* Desktop Actions */}
-        <div className="hidden items-center gap-4 lg:flex">
-          <LanguageSwitcher />
+            <ul className="nav-links">
+              {links.map((link) => {
+                const isActive = active === link.id;
 
-          <a
-            href="#contact"
-            className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 transition-all hover:bg-emerald-500/20"
-          >
-            {t("contact")}
-            <ArrowUpRight size={16} />
-          </a>
-        </div>
+                return (
+                  <li key={link.id}>
+                    <a href={link.href} className="nav-link" aria-current={isActive ? "true" : undefined}>
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="nav-pill"
+                          aria-hidden="true"
+                          transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                        />
+                      )}
+                      <span className="nav-label">{link.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-3 lg:hidden">
-          <LanguageSwitcher />
+            <div className="nav-actions">
+              <LanguageSwitcher />
+              <ThemeToggle label={t("theme")} />
+              <button
+                ref={menuButton}
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-label={t(menuOpen ? "closeMenu" : "openMenu")}
+                aria-controls="mobile-navigation"
+                aria-expanded={menuOpen}
+                className="icon-button menu-button"
+              >
+                {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={t(menuOpen ? "closeMenu" : "openMenu")}
-            aria-controls="mobile-navigation"
-            aria-expanded={menuOpen}
-            className="rounded-lg border border-white/10 p-2 text-white transition-colors hover:bg-white/10"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      <div id="mobile-navigation" hidden={!menuOpen} className="border-t border-white/10 bg-[#09090b] px-6 py-5 lg:hidden">
-        <div className="flex flex-col gap-5">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="text-sm font-medium text-zinc-300 transition-colors hover:text-emerald-400"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </header>
+          <div id="mobile-navigation" hidden={!menuOpen} className="mobile-nav">
+            <ul>
+              {links.map((link, index) => (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="mobile-nav-link"
+                    aria-current={active === link.id ? "true" : undefined}
+                  >
+                    <span className="mono" aria-hidden="true">0{index}</span>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      </header>
+    </MotionConfig>
   );
 }
